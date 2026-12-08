@@ -1,0 +1,84 @@
+/* Brixsite – rripi i reklamave + faqja e çdo biznesi (SHEMBUJ).
+   Biznes i vërtetë shtohet vetëm pasi pronari thotë "po". */
+(function(){
+const WA = "38975588660";
+const IC = {
+ hanger:'<path d="M12 7a2 2 0 1 1 2-2"/><path d="M12 7v1.5L3 15.5a1 1 0 0 0 .6 1.8h16.8a1 1 0 0 0 .6-1.8L12 8.5"/>',
+ cart:'<path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+ bread:'<path d="M5 11a4 4 0 0 1 3-7h8a4 4 0 0 1 3 7v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M9 9v3M12 9v3M15 9v3"/>',
+ glasses:'<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 14 4.5 7M21 14l-1.5-7"/>',
+ cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',
+ flower:'<circle cx="12" cy="9" r="2.2"/><path d="M12 6.8a3 3 0 1 1 2.2 1M14.2 9a3 3 0 1 1-1.2 2.1M11 11.1A3 3 0 1 1 9.8 9M9.8 9A3 3 0 1 1 12 6.8M12 11.2V21M12 17c-2-2.5-4.5-2.5-5.5-2 .5 2 3 3 5.5 2zM12 16c2-2 4-2 5-1.5-.5 1.8-2.6 2.5-5 1.5z"/>',
+ cake:'<path d="M4 20h16v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0M12 12V8"/><path d="M12 8c-1.2 0-1.6-1.6 0-3.5 1.6 1.9 1.2 3.5 0 3.5z"/>',
+ scissors:'<circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 17M8.2 16.4 20 7"/>',
+ pizza:'<path d="M12 21 3.5 5.5a14 14 0 0 1 17 0z"/><path d="M5.3 8.6a11 11 0 0 1 13.4 0"/><circle cx="11" cy="11" r="1.1"/><circle cx="13.5" cy="15" r="1.1"/><circle cx="9.5" cy="14.5" r=".9"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>'
+};
+const B = [
+ {k:"pica",n:"Pica Drini",c:"Piceri",ic:"pizza",g:["#3a1f14","#c0392b"],img:"img/demo/platinum.webp",h:"10:00–24:00",
+  t:"Pica në furrë me dru, edhe me dërgesë në shtëpi.",
+  p:[["Pica Margarita","280 den","img/demo/margarita.webp"],["Pica Kapriçoza","350 den","img/demo/kapricoza.webp"],["Pica Tuna","360 den","img/demo/tuna.webp"],["Pica me suxhuk","340 den","img/demo/suxhuk.webp"],["Makarona me salcë të bardhë","300 den","img/demo/makarona.webp"],["Cola 0,33 l","70 den","img/demo/cola.webp"]]},
+ {k:"market",n:"Market Fresk",c:"Market",ic:"cart",g:["#1f5e3a","#5fa86a"],img:"img/demo/market/hd.webp",h:"07:00–22:00",
+  t:"Fruta, perime dhe ushqime të freskëta çdo mëngjes.",
+  p:[["Bukë e bardhë","35 den","img/demo/market/p1.webp"],["Qumësht 1 l","65 den","img/demo/market/p2.webp"],["Vezë 10 copë","120 den","img/demo/market/p3.webp"],["Djathë i bardhë 1 kg","390 den","img/demo/market/p4.webp"],["Mollë 1 kg","50 den","img/demo/market/p5.webp"],["Ujë 1,5 l","25 den","img/demo/market/p6.webp"]]},
+ {k:"butik",n:"Butik Elegance",c:"Butik veshjesh",ic:"hanger",g:["#2b2622","#8a6a55"],img:"img/demo/butik/hd.webp",h:"09:00–21:00",
+  t:"Koleksioni i ri i dimrit ka ardhur.",
+  p:[["Bluzë","690 den","img/demo/butik/p1.webp"],["Pulovër leshi","1.290 den","img/demo/butik/p2.webp"],["Këmishë burrash","990 den","img/demo/butik/p3.webp"],["Xhinse","1.490 den","img/demo/butik/p4.webp"],["Shall leshi","590 den","img/demo/butik/p5.webp"],["Çantë lëkure","1.790 den","img/demo/butik/p6.webp"]]},
+ {k:"furra",n:"Furra e Lagjes",c:"Furrë buke",ic:"bread",g:["#8a4a1c","#e0a15a"],img:"img/demo/furra/hd.webp",h:"06:00–20:00",
+  t:"Bukë e ngrohtë çdo mëngjes nga ora 6.",
+  p:[["Bukë e bardhë","30 den","img/demo/furra/p1.webp"],["Bukë fshati","60 den","img/demo/furra/p2.webp"],["Bukë misri","40 den","img/demo/furra/p3.webp"],["Pite","70 den","img/demo/furra/p4.webp"],["Kifle me djathë","20 den","img/demo/furra/p5.webp"],["Kroasan","40 den","img/demo/furra/p6.webp"]]},
+ {k:"kafe",n:"Kafe Liqeni",c:"Kafene",ic:"cup",g:["#3b2a20","#a0703f"],img:"img/demo/kafe/hd.webp",h:"07:00–23:00",
+  t:"Kafe me pamje nga Liqeni i Ohrit.",
+  p:[["Ekspres","60 den","img/demo/kafe/p1.webp"],["Makiato","70 den","img/demo/kafe/p2.webp"],["Kafe me qumësht","80 den","img/demo/kafe/p3.webp"],["Salep","100 den","img/demo/kafe/p4.webp"],["Kafe e ftohtë","120 den","img/demo/kafe/p5.webp"],["Lëng portokalli","120 den","img/demo/kafe/p6.webp"]]},
+ {k:"embel",n:"Ëmbëltorja Mjalti",c:"Ëmbëltore",ic:"cake",g:["#6a3b12","#f0b04a"],img:"img/demo/embel/hd.webp",h:"08:00–23:00",
+  t:"Bakllava, tullumba dhe torta me porosi.",
+  p:[["Bakllava (copa)","60 den","img/demo/embel/p1.webp"],["Tullumba","50 den","img/demo/embel/p2.webp"],["Revani","60 den","img/demo/embel/p3.webp"],["Tortë me fruta 1 kg","900 den","img/demo/embel/p4.webp"],["Tortë për ditëlindje","me porosi","img/demo/embel/p5.webp"],["Akullore (topth)","40 den","img/demo/embel/p6.webp"]]},
+ {k:"optika",n:"Optika Qartë",c:"Optikë",ic:"glasses",g:["#1d3557","#4f86c6"],img:"img/demo/optika/hd.webp",h:"09:00–19:00",
+  t:"Kontroll i shikimit, syze optike dhe syze dielli.",
+  p:[["Kontroll i shikimit","300 den","img/demo/optika/p1.webp"],["Kornizë optike","2.490 den","img/demo/optika/p2.webp"],["Syze dielli","1.990 den","img/demo/optika/p3.webp"],["Lente kontakti","790 den","img/demo/optika/p4.webp"],["Kuti syzesh","250 den","img/demo/optika/p5.webp"],["Syze për lexim","690 den","img/demo/optika/p6.webp"]]},
+ {k:"lule",n:"Lule & Dhurata",c:"Lulishte",ic:"flower",g:["#7a2e4d","#e27d9b"],img:"img/demo/lule/hd.webp",h:"08:00–20:00",
+  t:"Buqeta dhe dhurata për çdo rast, me porosi.",
+  p:[["Buqetë trëndafilash","1.200 den","img/demo/lule/p1.webp"],["Buqetë e përzier","800 den","img/demo/lule/p2.webp"],["Lule në saksi","450 den","img/demo/lule/p3.webp"],["Kuti dhuratash","800 den","img/demo/lule/p4.webp"],["Dhuratë e mbështjellë","600 den","img/demo/lule/p5.webp"],["Kartolinë","50 den","img/demo/lule/p6.webp"]]},
+ {k:"mobil",n:"Mobil Shop",c:"Celularë",ic:"phone",g:["#202a3a","#5b6cff"],img:"img/demo/mobil/hd.webp",h:"09:00–21:00",
+  t:"Pajisje dhe riparime për telefonin tuaj.",
+  p:[["Mbrojtëse ekrani","300 den","img/demo/mobil/p1.webp"],["Karikues","450 den","img/demo/mobil/p2.webp"],["Power bank + kabllo","990 den","img/demo/mobil/p3.webp"],["Kufje pa kabllo","690 den","img/demo/mobil/p4.webp"],["Mbështjellës","250 den","img/demo/mobil/p5.webp"],["Ndërrim ekrani","nga 1.500 den","img/demo/mobil/p6.webp"]]},
+ {k:"berber",n:"Sallon Stil",c:"Berber",ic:"scissors",g:["#202a33","#5e7486"],img:"img/demo/berber/hd.webp",h:"09:00–20:00",
+  t:"Prerje moderne, pa pritje me termin.",
+  p:[["Prerje flokësh","250 den","img/demo/berber/p1.webp"],["Rruajtje me brisk","150 den","img/demo/berber/p2.webp"],["Prerje + mjekër","350 den","img/demo/berber/p3.webp"],["Larje flokësh","100 den","img/demo/berber/p4.webp"],["Vaj për mjekër","390 den","img/demo/berber/p5.webp"],["Termin","në WhatsApp","img/demo/berber/p6.webp"]]}
+];
+const svg = (k,c) => `<svg viewBox="0 0 24 24" class="${c||''}">${IC[k]}</svg>`;
+const ini = n => n.replace(/[&]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const logo = b => `<span class="rk-logo" style="--g1:${b.g[0]};--g2:${b.g[1]}"><b>${ini(b.n)}</b></span>`;
+const head = b => b.img ? `style="background-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45)),url(${b.img})"`
+                        : `style="--g1:${b.g[0]};--g2:${b.g[1]}" data-art="1"`;
+const card = b => `<button class="rk" type="button" data-k="${b.k}" aria-label="Hap ${b.n}">
+  <span class="rk-ph" ${head(b)}>${b.img?'':svg(b.ic,'rk-big')}<i class="rk-ex">Shembull</i></span>
+  ${logo(b)}
+  <span class="rk-tx"><small>${b.c} · Strugë</small><b>${b.n}</b><em>${b.t}</em><u>Shiko produktet →</u></span></button>`;
+const slot = `<a class="rk rk-you" href="https://wa.me/${WA}?text=${encodeURIComponent("Përshëndetje Brixsite! Dua ta reklamoj biznesin tim te faqja juaj.")}" target="_blank" rel="noopener">
+  <span class="rk-tx"><small>Hapësirë e lirë</small><b>Biznesi juaj këtu</b><em>Na shkruani në WhatsApp ↗</em></span></a>`;
+const r1 = B.slice(0,5).map(card).join('') + slot, r2 = B.slice(5).map(card).join('') + slot;
+const m = document.getElementById('rk-marq'); if(!m) return;
+m.innerHTML = `<div class="rk-row"><div class="rk-trk">${r1}${r1}</div></div><div class="rk-row rev"><div class="rk-trk">${r2}${r2}</div></div>`;
+
+/* faqja e biznesit */
+const dlg = document.getElementById('rk-dlg');
+function open(k){
+  const b = B.find(x=>x.k===k); if(!b) return;
+  const items = b.p.map(([n,pr,img])=>`<li>${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="rk-pi" style="--g1:${b.g[0]};--g2:${b.g[1]}">${svg(b.ic)}</span>`}<span>${n}</span><b>${pr}</b></li>`).join('');
+  dlg.querySelector('.rk-in').innerHTML = `
+   <div class="rk-hd" ${head(b)}>${b.img?'':svg(b.ic,'rk-big')}<button class="rk-x" type="button" aria-label="Mbyll">×</button><i class="rk-ex">Shembull</i></div>
+   <div class="rk-id">${logo(b)}<div><small>${b.c} · Strugë</small><h3>${b.n}</h3><p>${b.t}</p>
+     <div class="rk-meta"><span>● Hapur sot ${b.h}</span><span>Strugë</span></div></div></div>
+   <h4>Produktet dhe çmimet</h4><ul class="rk-pl">${items}</ul>
+   <div class="rk-note"><b>Kjo është faqe shembull.</b> Kështu mund të duket edhe biznesi juaj: me produktet, çmimet dhe butonin e WhatsApp-it.
+     <a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Përshëndetje Brixsite! Dua një faqe si kjo për biznesin tim ("+b.c.toLowerCase()+").")}" target="_blank" rel="noopener">Dua një faqe si kjo</a></div>`;
+  dlg.hidden = false; document.documentElement.classList.add('rk-open');
+  requestAnimationFrame(()=>dlg.classList.add('on'));
+  dlg.querySelector('.rk-in').scrollTop = 0;
+}
+function close(){ dlg.classList.remove('on'); document.documentElement.classList.remove('rk-open'); setTimeout(()=>{dlg.hidden=true},250); }
+m.addEventListener('click', e=>{ const c = e.target.closest('button.rk'); if(c) open(c.dataset.k); });
+dlg.addEventListener('click', e=>{ if(e.target===dlg || e.target.closest('.rk-x')) close(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !dlg.hidden) close(); });
+})();
