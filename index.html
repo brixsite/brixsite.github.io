@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="sq"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Brixsite · Faqe interneti, aplikacione dhe meny për TV</title>
 <meta name="description" content="Brixsite ndërton dhe mirëmban faqe interneti, aplikacione dhe meny dixhitale për TV për bizneset shqiptare, në vend dhe në diasporë.">
 <link rel="icon" href="img/favicon.png">
@@ -17,7 +17,8 @@
 @font-face{font-family:P;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600;font-display:swap}
 @font-face{font-family:P;src:url(fonts/Poppins-Black.ttf);font-weight:900;font-display:swap}
 :root{--br:#d9532b;--br2:#f6a05f;--ink:#1d1a17;--ink2:#2b2622;--mut:#6f665e;--bg:#f6f1ea;--line:#e6dccf;--wa:#25d366}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+body,a,button{touch-action:pan-x pan-y}
 body{margin:0;font-family:P,Segoe UI,sans-serif;font-weight:500;color:var(--ink);background:var(--bg);line-height:1.55}
 a{color:inherit}
 .w{max-width:1160px;margin:0 auto;padding:0 24px}
@@ -47,6 +48,26 @@ nav .btn{padding:10px 16px;font-size:14px}
 .hero .ok span::before{content:"✓ ";color:var(--br2);font-weight:900}
 .phone{justify-self:center;width:300px;border-radius:44px;padding:11px;background:linear-gradient(160deg,#4a423b,#14110e);box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08);transform:rotate(4deg)}
 .phone img{display:block;width:100%;border-radius:34px}
+.mk{position:relative;height:560px;border-radius:34px;overflow:hidden;background:#fbf7f1;color:var(--ink);font-size:13px;line-height:1.35}
+.mk-top{display:flex;justify-content:space-between;align-items:center;padding:30px 18px 12px}
+.mk-top b{font-weight:900;font-size:17px;letter-spacing:-.02em}.mk-top b span{color:var(--br)}
+.mk-top i{width:20px;height:12px;border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);position:relative}
+.mk-top i::after{content:"";position:absolute;left:0;right:0;top:2.5px;border-top:2.5px solid var(--ink)}
+.mk-hero{margin:0 12px;border-radius:20px;padding:22px 18px 18px;color:#fff;background:radial-gradient(160px 120px at 85% 15%,rgba(246,160,95,.55),transparent 70%),linear-gradient(150deg,#5a2a17,#1d1a17)}
+.mk-hero small{display:block;font-size:11px;color:#9be7b5;margin-bottom:8px}
+.mk-hero strong{display:block;font-weight:900;font-size:24px;line-height:1.08;letter-spacing:-.03em;margin-bottom:16px}
+.mk-wa{display:inline-block;background:var(--wa);color:#073b1d;font-weight:600;font-size:12px;padding:9px 14px;border-radius:999px}
+.mk-h{font-weight:900;font-size:15px;padding:18px 18px 8px}
+.mk-l{list-style:none;margin:0;padding:0 12px}
+.mk-l li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:7px;font-weight:600}
+.mk-l em{width:30px;height:30px;border-radius:10px;flex:none;background:linear-gradient(140deg,#f6a05f,#d9532b)}
+.mk-l em.c2{background:linear-gradient(140deg,#e8c27a,#a8642c)}.mk-l em.c3{background:linear-gradient(140deg,#f3d9a8,#c98b4b)}.mk-l em.c4{background:linear-gradient(140deg,#b9d98a,#5d8f3a)}
+.mk-l b{margin-left:auto;color:var(--br);font-weight:900}
+.mk-l li{white-space:nowrap}.mk-l b{white-space:nowrap}
+@media(max-width:960px){.mk{height:470px;font-size:11px}.mk-top{padding:26px 14px 10px}.mk-top b{font-size:14px}.mk-hero{padding:16px 14px 14px;margin:0 9px}.mk-hero strong{font-size:19px;margin-bottom:12px}.mk-wa{font-size:10px;padding:7px 11px}.mk-h{font-size:13px;padding:14px 14px 6px}.mk-l{padding:0 9px}.mk-l li{padding:7px 9px;gap:8px;margin-bottom:6px}.mk-l em{width:24px;height:24px;border-radius:8px}.mk-map{margin:4px 9px 0;padding:9px 10px;font-size:10px}}
+.mk-map{display:flex;align-items:center;gap:8px;margin:6px 12px 0;padding:11px 12px;border-radius:14px;background:#efe6da;font-weight:600;font-size:12px}
+.mk-map span{width:12px;height:12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--br)}
+.mk-tag{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9a8f84}
 /* sections */
 section{padding:90px 0}
 .st{max-width:700px;margin-bottom:44px}
@@ -152,7 +173,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
 
 <nav><div class="w">
   <a class="brand" href="#"><img src="img/ikona.png" alt=""><span>Brix<span class="or">site</span></span></a>
-  <div class="links"><a href="#sherbimet">Shërbimet</a><a href="#punet">Punët</a><a href="#tv">Meny për TV</a><a href="#cmimet">Çmimet</a><a href="#pyetje">Pyetje</a></div>
+  <div class="links"><a href="#sherbimet">Shërbimet</a><a href="#tv">Meny për TV</a><a href="#cmimet">Çmimet</a><a href="#pyetje">Pyetje</a></div>
   <a class="btn wa js-wa" href="#kontakti"><svg viewBox="0 0 32 32"><use href="#wa"/></svg>Shkruani</a>
 </div></nav>
 
@@ -168,7 +189,14 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
     </div>
     <div class="ok"><span>Në gjuhën shqipe</span><span>Duket mirë në çdo telefon</span><span>Ndryshime të shpejta</span></div>
   </div>
-  <div class="phone"><img src="img/hoxhallaret-telefon.jpg" alt="Aplikacioni Hoxhallarët Tanë në telefon"></div>
+  <div class="phone"><div class="mk" aria-label="Shembull i një faqeje biznesi në telefon">
+    <div class="mk-top"><b>Pica <span>Shembull</span></b><i></i></div>
+    <div class="mk-hero"><small>● Hapur sot · 10:00–23:00</small><strong>Pica e freskët, në furrë me dru.</strong><span class="mk-wa">Porosit në WhatsApp</span></div>
+    <div class="mk-h">Menyja</div>
+    <ul class="mk-l"><li><em></em>Pica Margarita<b>5,50 €</b></li><li><em class="c2"></em>Pica Kapriçoza<b>7,00 €</b></li><li><em class="c3"></em>Pastë me pulë<b>6,50 €</b></li><li><em class="c4"></em>Sallatë Cezar<b>5,00 €</b></li></ul>
+    <div class="mk-map"><span></span>Na gjeni në hartë</div>
+    <div class="mk-tag">Shembull</div>
+  </div></div>
 </div></header>
 
 <section id="sherbimet"><div class="w">
@@ -188,21 +216,6 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
     <div class="step reveal"><b class="or">02</b><h3>Na dërgoni materialet</h3><p>Logon, foto, listën e produkteve me çmime. Në WhatsApp, siç t'ju vijë më lehtë.</p></div>
     <div class="step reveal"><b class="or">03</b><h3>E shihni para se të dalë</h3><p>Ju dërgojmë pamjen. Publikohet vetëm kur ju thoni "po".</p></div>
     <div class="step reveal"><b class="or">04</b><h3>Kujdesemi ne</h3><p>Pas publikimit, çdo ndryshim e bëjmë ne. Zakonisht brenda 24 orësh.</p></div>
-  </div>
-</div></section>
-
-<section id="punet"><div class="w">
-  <div class="st reveal"><h2>Punët tona</h2><p>Projekt i ndërtuar dhe i mirëmbajtur nga ne, i përdorur çdo ditë.</p></div>
-  <div class="work reveal">
-    <div class="shots"><img class="pc" src="img/hoxhallaret-kompjuter.jpg" alt="Faqja Hoxhallarët Tanë në kompjuter"><img class="ph" src="img/hoxhallaret-telefon.jpg" alt="Aplikacioni në telefon"></div>
-    <div>
-      <span class="kick" style="margin:0">Faqe + aplikacion</span>
-      <h3>Hoxhallarët Tanë</h3>
-      <p>Aplikacion islam në shqip: kohët e namazit, ligjërata video, hadithe, lutje dhe dhikër. Funksionon në kompjuter, në iPhone dhe në Android (Google Play).</p>
-      <div class="facts"><div><b>1334</b><span>video</span></div><div><b>202</b><span>hadithe</span></div><div><b>44</b><span>hoxhallarë</span></div></div>
-      <div class="tags"><span>Faqe interneti</span><span>Android · Google Play</span><span>iPhone</span><span>Mirëmbajtje</span></div>
-      <a class="btn" href="https://hoxhallaret.github.io" target="_blank" rel="noopener">Hape faqen ↗</a>
-    </div>
   </div>
 </div></section>
 
@@ -282,6 +295,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
 <svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.1-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.5S22 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol><symbol id="vb" viewBox="0 0 32 32"><path d="M16 3.5C9.3 3.5 5 7.1 5 13.8c0 3.5 1.2 6 3.4 7.5v5.9l4.4-3.7c1 .2 2.1.3 3.2.3 6.7 0 11-3.6 11-10.1S22.7 3.5 16 3.5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path fill="#fff" d="M12.2 9.3c.3-.3.8-.3 1.1 0l1.4 1.7c.3.3.2.8-.1 1.1l-.7.6c.5 1.1 1.5 2.1 2.6 2.6l.6-.7c.3-.3.8-.4 1.1-.1l1.7 1.4c.3.3.3.8 0 1.1l-.8.9c-.5.5-1.4.7-2.1.4-2.3-1-4.2-2.9-5.2-5.2-.3-.7-.1-1.6.4-2.1z"/><path d="M17 8.2a4.8 4.8 0 0 1 4.3 4.3M17 10.6a2.4 2.4 0 0 1 1.9 1.9" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></symbol></svg>
 
 <script>
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 /* KONTAKTI: numri i WhatsApp-it i biznesit (vetëm shifra, me kodin e shtetit, p.sh. 38970123456).
    Sa kohë është bosh, butonat çojnë te seksioni i kontaktit. */
 const WHATSAPP = "38975588660";
