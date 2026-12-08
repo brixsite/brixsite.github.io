@@ -9,12 +9,13 @@ const IC = {
  glasses:'<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 14 4.5 7M21 14l-1.5-7"/>',
  cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',
  flower:'<circle cx="12" cy="9" r="2.2"/><path d="M12 6.8a3 3 0 1 1 2.2 1M14.2 9a3 3 0 1 1-1.2 2.1M11 11.1A3 3 0 1 1 9.8 9M9.8 9A3 3 0 1 1 12 6.8M12 11.2V21M12 17c-2-2.5-4.5-2.5-5.5-2 .5 2 3 3 5.5 2zM12 16c2-2 4-2 5-1.5-.5 1.8-2.6 2.5-5 1.5z"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/>',
  cake:'<path d="M4 20h16v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0M12 12V8"/><path d="M12 8c-1.2 0-1.6-1.6 0-3.5 1.6 1.9 1.2 3.5 0 3.5z"/>',
  scissors:'<circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 17M8.2 16.4 20 7"/>',
  pizza:'<path d="M12 21 3.5 5.5a14 14 0 0 1 17 0z"/><path d="M5.3 8.6a11 11 0 0 1 13.4 0"/><circle cx="11" cy="11" r="1.1"/><circle cx="13.5" cy="15" r="1.1"/><circle cx="9.5" cy="14.5" r=".9"/>',
  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>'
 };
-const B = [
+const B = window.RK_DATA || [
  {k:"pica",n:"Pica Drini",c:"Piceri",ic:"pizza",g:["#3a1f14","#c0392b"],img:"img/demo/platinum.webp",h:"10:00–24:00",
   t:"Pica në furrë me dru, edhe me dërgesë në shtëpi.",
   p:[["Pica Margarita","280 den","img/demo/margarita.webp"],["Pica Kapriçoza","350 den","img/demo/kapricoza.webp"],["Pica Tuna","360 den","img/demo/tuna.webp"],["Pica me suxhuk","340 den","img/demo/suxhuk.webp"],["Makarona me salcë të bardhë","300 den","img/demo/makarona.webp"],["Cola 0,33 l","70 den","img/demo/cola.webp"]]},
@@ -48,11 +49,12 @@ const B = [
 ];
 const svg = (k,c) => `<svg viewBox="0 0 24 24" class="${c||''}">${IC[k]}</svg>`;
 const ini = n => n.replace(/[&]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const logo = b => `<span class="rk-logo" style="--g1:${b.g[0]};--g2:${b.g[1]}"><b>${ini(b.n)}</b></span>`;
+const TAG = window.RK_TAG || 'Shembull';
+const logo = b => b.logo ? `<span class="rk-logo im" style="background:${b.lb||'#fff'}"><img src="${b.logo}" alt="Logo ${b.n}"></span>` : `<span class="rk-logo" style="--g1:${b.g[0]};--g2:${b.g[1]}"><b>${ini(b.n)}</b></span>`;
 const head = b => b.img ? `style="background-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45)),url(${b.img})"`
                         : `style="--g1:${b.g[0]};--g2:${b.g[1]}" data-art="1"`;
 const card = b => `<button class="rk" type="button" data-k="${b.k}" aria-label="Hap ${b.n}">
-  <span class="rk-ph" ${head(b)}>${b.img?'':svg(b.ic,'rk-big')}<i class="rk-ex">Shembull</i>${badge(b)}${isFav(b)?'<i class="rk-fv" aria-label="E ruajtur">♥</i>':''}</span>
+  <span class="rk-ph" ${head(b)}>${b.img?'':svg(b.ic,'rk-big')}<i class="rk-ex">${TAG}</i>${badge(b)}${isFav(b)?'<i class="rk-fv" aria-label="E ruajtur">♥</i>':''}</span>
   ${logo(b)}
   <span class="rk-tx"><small>${b.c} · Strugë</small><b>${b.n}</b><em>${b.t}</em><u>${hit(b)?'Ka: '+hit(b)+' →':'Shiko produktet →'}</u></span></button>`;
 const slot = `<a class="rk rk-you" href="https://wa.me/${WA}?text=${encodeURIComponent("Përshëndetje Brixsite! Dua ta reklamoj biznesin tim te faqja juaj.")}" target="_blank" rel="noopener">
@@ -77,7 +79,8 @@ let q=''; const match=b=>!q||hay(b).includes(q);
 const hit=b=>{ if(!q||norm(b.n+' '+b.c+' '+b.t).includes(q)) return ''; const p=b.p.find(x=>norm(x[0]).includes(q)); return p?p[0]:''; };
 
 /* filtrat */
-const FL = [['all','Të gjitha',()=>true],['ush','Ushqim & pije',b=>GR.ush.includes(b.k)],['dyq','Dyqane',b=>GR.dyq.includes(b.k)],['sh','Shërbime',b=>GR.sh.includes(b.k)],['open','● Hapur tani',isOpen],['fav','♥ Të ruajturat',isFav]];
+const grp = b => b.gr || Object.keys(GR).find(g=>GR[g].includes(b.k));
+const FL = [['all','Të gjitha',()=>true],['ush','Ushqim & pije',b=>grp(b)==='ush'],['dyq','Dyqane',b=>grp(b)==='dyq'],['sh','Shërbime',b=>grp(b)==='sh'],['open','● Hapur tani',isOpen],['fav','♥ Të ruajturat',isFav]];
 let flt='all';
 const chips = document.createElement('div'); chips.className='rk-chips'; chips.setAttribute('role','toolbar'); chips.setAttribute('aria-label','Filtro bizneset');
 const sb = document.createElement('div'); sb.className='rk-search';
@@ -169,12 +172,12 @@ function open(k,fromNav){
   const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
   const items = b.p.map(([n,pr,img],i)=>`<li data-pi="${i}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="rk-pi" style="--g1:${b.g[0]};--g2:${b.g[1]}">${svg(b.ic)}</span>`}<span>${n}</span><b>${pr}</b>${price(pr)?`<span class="rk-add"><button type="button" data-q="-1" aria-label="Hiq një ${n}">−</button><i class="rk-q">0</i><button type="button" data-q="1" aria-label="Shto ${n}">+</button></span>`:''}</li>`).join('');
   inn.innerHTML = `
-   <div class="rk-hd" ${head(b)}><span class="rk-grab" aria-hidden="true"></span>${b.img?'':svg(b.ic,'rk-big')}<button class="rk-x" type="button" aria-label="Mbyll">×</button><i class="rk-ex">Shembull</i></div>
+   <div class="rk-hd" ${head(b)}><span class="rk-grab" aria-hidden="true"></span>${b.img?'':svg(b.ic,'rk-big')}<button class="rk-x" type="button" aria-label="Mbyll">×</button><i class="rk-ex">${TAG}</i></div>
    <div class="rk-id">${logo(b)}<div><small>${b.c} · Strugë</small><h3>${b.n}</h3><p>${b.t}</p>
-     <div class="rk-meta"><span class="rk-now${isOpen(b)?' ok':''}" data-st="${b.k}">${stTxt(b)}</span><span>Orari ${b.h}</span></div></div></div>
+     <div class="rk-meta"><span class="rk-now${isOpen(b)?' ok':''}" data-st="${b.k}">${stTxt(b)}</span><span>Orari ${b.h}</span>${b.a?`<span>${b.a}</span>`:''}</div></div></div>
    <div class="rk-acts">
      <a href="#rk-pl" data-go="pl"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>Porosit</a>
-     <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Strugë, Maqedoni')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Harta</a>
+     <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.mq||'Strugë, Maqedoni')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Harta</a>
      <button type="button" data-fav="${b.k}" aria-pressed="${isFav(b)}">${heart}<span>${isFav(b)?'E ruajtur':'Ruaj'}</span></button>
      <button type="button" data-share="${b.k}"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Ndaj</button>
    </div>
@@ -183,7 +186,7 @@ function open(k,fromNav){
      <div class="rk-mode"><button type="button" data-mode="merr">Merr vetë</button><button type="button" data-mode="dergese">Dërgesë në shtëpi</button></div>
      <textarea class="rk-nt" rows="2" maxlength="200" placeholder="Shënim (p.sh. pa qepë, ora 19:00)" aria-label="Shënim për porosinë"></textarea>
      <button type="button" class="rk-clear">Fshij porosinë</button></div>
-   <div class="rk-note"><b>Kjo është faqe shembull.</b> Kështu mund të duket edhe biznesi juaj: me produktet, çmimet, porosinë dhe butonin e WhatsApp-it.
+   <div class="rk-note">${b.note||'<b>Kjo është faqe shembull.</b> Kështu mund të duket edhe biznesi juaj: me produktet, çmimet, porosinë dhe butonin e WhatsApp-it.'}
      <a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Përshëndetje Brixsite! Dua një faqe si kjo për biznesin tim ("+b.c.toLowerCase()+").")}" target="_blank" rel="noopener">Dua një faqe si kjo</a></div>
    <div class="rk-cart"><button type="button" class="rk-ct" data-go="ord" aria-label="Shiko porosinë"></button><button type="button" class="rk-send">Dërgo porosinë</button></div>`;
   inn.querySelector('.rk-nt').value=ord.note;
@@ -192,7 +195,7 @@ function open(k,fromNav){
   dlg.hidden = false; document.documentElement.classList.add('rk-open');
   inn.style.transform=''; inn.scrollTop = 0;
   requestAnimationFrame(()=>dlg.classList.add('on'));
-  setTimeout(()=>{ const x=inn.querySelector('.rk-x'); if(x) x.focus({preventScroll:true}); },60);
+  if(matchMedia('(pointer:fine)').matches) setTimeout(()=>{ const x=inn.querySelector('.rk-x'); if(x) x.focus({preventScroll:true}); },60);
 }
 function close(fromNav){
   if(!shown) return; shown=null; if(flt==='fav') build();
@@ -223,7 +226,7 @@ dlg.addEventListener('click', e=>{
     const b=shown, lines=b.p.map(([n,pr],i)=>cart[i]?`• ${cart[i]} × ${n}`:'').filter(Boolean).join('\n');
     const tot=b.p.reduce((a,[n,pr],i)=>a+(cart[i]||0)*price(pr),0);
     const msg=`Përshëndetje Brixsite! Provova porosinë te shembulli "${b.n}":\n${lines}\nGjithsej: ${fmt(tot)}\n${ord.mode==='dergese'?'Dërgesë në shtëpi':'Merr vetë'}${ord.note?'\nShënim: '+ord.note:''}\nDua një faqe me porosi në WhatsApp për biznesin tim.`;
-    toast('Shembull: te biznesi juaj porosia shkon direkt në WhatsApp-in tuaj');
+    toast(window.RK_TOAST||'Shembull: te biznesi juaj porosia shkon direkt në WhatsApp-in tuaj');
     setTimeout(()=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank','noopener'),900);
   }
 });
