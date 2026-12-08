@@ -17,6 +17,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;gap:10px;font:600 16px P,sans-serif;padding:15px 24px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .btn.wa{background:var(--wa);color:#fff;box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.btn.vb{background:#7360f2;color:#fff;box-shadow:0 8px 24px rgba(115,96,242,.3)}
 .btn.gh{background:transparent;color:inherit;border:2px solid currentColor;opacity:.85}
 .btn svg{width:22px;height:22px}
 /* nav */
@@ -124,6 +125,7 @@ footer{background:#14110e;color:#8f857b;font-size:14px;padding:26px 0}
 footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .fab svg{width:32px;height:32px}
+.fab.vb{background:#7360f2;bottom:92px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
@@ -150,9 +152,10 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
   <div>
     <span class="kick">Faqe · Aplikacione · Meny për TV</span>
     <h1>Biznesi juaj, <span class="or">online</span> dhe gjithmonë i rregullt.</h1>
-    <p>Ne e ndërtojmë faqen, aplikacionin ose menynë në TV, dhe ne kujdesemi për të. Ju vetëm na shkruani në WhatsApp çka të ndryshohet.</p>
+    <p>Ne e ndërtojmë faqen, aplikacionin ose menynë në TV, dhe ne kujdesemi për të. Ju vetëm na shkruani në WhatsApp ose Viber çka të ndryshohet.</p>
     <div class="cta">
-      <a class="btn wa js-wa" href="#kontakti"><svg viewBox="0 0 32 32"><use href="#wa"/></svg>Na shkruani në WhatsApp</a>
+      <a class="btn wa js-wa" href="#kontakti"><svg viewBox="0 0 32 32"><use href="#wa"/></svg>WhatsApp</a>
+      <a class="btn vb" href="viber://chat?number=%2B38975588660"><svg viewBox="0 0 32 32"><use href="#vb"/></svg>Viber</a>
       <a class="btn gh" href="#cmimet">Shiko çmimet</a>
     </div>
     <div class="ok"><span>Në gjuhën shqipe</span><span>Duket mirë në çdo telefon</span><span>Ndryshime të shpejta</span></div>
@@ -257,16 +260,18 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
 <section id="kontakti" class="dark contact"><div class="w">
   <img src="img/ikona.png" alt="" style="width:76px;height:76px;margin-bottom:20px">
   <h2>Gati ta nisim <span class="or">biznesin tuaj</span> online?</h2>
-  <p>Na shkruani në WhatsApp. Pyetjet dhe bisedat janë gjithmonë falas, pa asnjë obligim.</p>
-  <a class="btn wa js-wa" href="#kontakti"><svg viewBox="0 0 32 32"><use href="#wa"/></svg><span class="js-num">Na shkruani në WhatsApp</span></a>
+  <p>Na shkruani në WhatsApp ose Viber. Pyetjet dhe bisedat janë gjithmonë falas, pa asnjë obligim.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn wa js-wa" href="#kontakti"><svg viewBox="0 0 32 32"><use href="#wa"/></svg><span class="js-num">WhatsApp</span></a>
+  <a class="btn vb" href="viber://chat?number=%2B38975588660"><svg viewBox="0 0 32 32"><use href="#vb"/></svg>Viber</a></div>
   <p style="margin:22px auto 0;font-size:20px;color:#fff;font-weight:600">📞 <a href="tel:+38975588660" style="text-decoration:none">+389 75 588 660</a></p>
 </div></section>
 
 <footer><div class="w"><span><b style="color:#fff">Brix<span class="or">site</span></b> · Faqe · Aplikacione · Meny për TV</span><span>© <span id="yr"></span> Brixsite</span></div></footer>
 
 <a class="fab js-wa" href="#kontakti" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></a>
+<a class="fab vb" href="viber://chat?number=%2B38975588660" aria-label="Viber"><svg viewBox="0 0 32 32"><use href="#vb"/></svg></a>
 
-<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.1-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.5S22 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.1-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.5S22 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol><symbol id="vb" viewBox="0 0 32 32"><path d="M16 3.5C9.3 3.5 5 7.1 5 13.8c0 3.5 1.2 6 3.4 7.5v5.9l4.4-3.7c1 .2 2.1.3 3.2.3 6.7 0 11-3.6 11-10.1S22.7 3.5 16 3.5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path fill="#fff" d="M12.2 9.3c.3-.3.8-.3 1.1 0l1.4 1.7c.3.3.2.8-.1 1.1l-.7.6c.5 1.1 1.5 2.1 2.6 2.6l.6-.7c.3-.3.8-.4 1.1-.1l1.7 1.4c.3.3.3.8 0 1.1l-.8.9c-.5.5-1.4.7-2.1.4-2.3-1-4.2-2.9-5.2-5.2-.3-.7-.1-1.6.4-2.1z"/><path d="M17 8.2a4.8 4.8 0 0 1 4.3 4.3M17 10.6a2.4 2.4 0 0 1 1.9 1.9" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></symbol></svg>
 
 <script>
 /* KONTAKTI: numri i WhatsApp-it i biznesit (vetëm shifra, me kodin e shtetit, p.sh. 38970123456).
