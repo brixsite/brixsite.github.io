@@ -52,20 +52,37 @@ const logo = b => `<span class="rk-logo" style="--g1:${b.g[0]};--g2:${b.g[1]}"><
 const head = b => b.img ? `style="background-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45)),url(${b.img})"`
                         : `style="--g1:${b.g[0]};--g2:${b.g[1]}" data-art="1"`;
 const card = b => `<button class="rk" type="button" data-k="${b.k}" aria-label="Hap ${b.n}">
-  <span class="rk-ph" ${head(b)}>${b.img?'':svg(b.ic,'rk-big')}<i class="rk-ex">Shembull</i></span>
+  <span class="rk-ph" ${head(b)}>${b.img?'':svg(b.ic,'rk-big')}<i class="rk-ex">Shembull</i>${badge(b)}</span>
   ${logo(b)}
   <span class="rk-tx"><small>${b.c} · Strugë</small><b>${b.n}</b><em>${b.t}</em><u>Shiko produktet →</u></span></button>`;
 const slot = `<a class="rk rk-you" href="https://wa.me/${WA}?text=${encodeURIComponent("Përshëndetje Brixsite! Dua ta reklamoj biznesin tim te faqja juaj.")}" target="_blank" rel="noopener">
   <span class="rk-tx"><small>Hapësirë e lirë</small><b>Biznesi juaj këtu</b><em>Na shkruani në WhatsApp ↗</em></span></a>`;
 const m = document.getElementById('rk-marq'); if(!m) return;
+
+/* ora e Strugës: hapur / mbyllur tani */
+const GR = {ush:['pica','market','furra','kafe','embel'], dyq:['butik','lule','mobil'], sh:['optika','berber']};
+const mins = s => { const [h,mi]=s.split(':').map(Number); return h*60+mi; };
+const nowM = () => { try{ const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Skopje',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':'); return +p[0]*60 + +p[1]; }catch(e){ const d=new Date(); return d.getHours()*60+d.getMinutes(); } };
+const hrs = b => b.h.split('–');
+const isOpen = b => { const [a,z]=hrs(b).map(mins), n=nowM(); return n>=a && n<z; };
+const stTxt = b => isOpen(b) ? `Hapur tani · mbyllet ${hrs(b)[1]==='24:00'?'00:00':hrs(b)[1]}` : `Mbyllur · hapet ${hrs(b)[0]}`;
+const badge = b => `<i class="rk-st${isOpen(b)?' ok':''}" data-st="${b.k}">${isOpen(b)?'Hapur':'Mbyllur'}</i>`;
+
+/* filtrat */
+const FL = [['all','Të gjitha',()=>true],['ush','Ushqim & pije',b=>GR.ush.includes(b.k)],['dyq','Dyqane',b=>GR.dyq.includes(b.k)],['sh','Shërbime',b=>GR.sh.includes(b.k)],['open','● Hapur tani',isOpen]];
+let flt='all';
+const chips = document.createElement('div'); chips.className='rk-chips'; chips.setAttribute('role','toolbar'); chips.setAttribute('aria-label','Filtro bizneset');
+m.parentNode.insertBefore(chips, m);
+const drawChips = () => { chips.innerHTML = FL.map(([k,t,f])=>{ const n=B.filter(f).length;
+  return `<button type="button" class="rk-chip${k===flt?' on':''}${k==='open'?' live':''}" data-f="${k}" aria-pressed="${k===flt}"${n?'':' disabled'}>${t}<span>${n}</span></button>`; }).join(''); };
+
 /* karusel 3D (si te Hoxhallarët Tanë): rrotullohet vetë, karta në mes ndriçon; me gisht shtyhet majtas/djathtas */
-const all = B.map(card).concat(slot);
 m.innerHTML = `<span class="cf-echo t" aria-hidden="true">BIZNESET</span><span class="cf-echo b" aria-hidden="true">E STRUGËS</span>
- <div class="cf-stage"><i class="cf-beam" aria-hidden="true"></i><div class="cf-track">${all.map((h,i)=>`<div class="cf" data-cf="${i}">${h}</div>`).join('')}</div></div>
- <div class="cf-nav"><button class="cf-btn" type="button" data-cfm="-1" aria-label="Para">‹</button><span class="cf-cnt"><b class="cf-i">1</b> / ${all.length}</span><button class="cf-btn" type="button" data-cfm="1" aria-label="Pas">›</button></div>`;
-const cards=[...m.querySelectorAll('.cf')], N=cards.length, stage=m.querySelector('.cf-stage'), cnt=m.querySelector('.cf-i');
-let cur=0,pos=0,timer=0,drag=null,moved=false,raf=0,cw=0,vis=true;
-const measure=()=>{ cw=cards[0].offsetWidth||260; };
+ <div class="cf-stage"><i class="cf-beam" aria-hidden="true"></i><div class="cf-track"></div></div>
+ <div class="cf-nav"><button class="cf-btn" type="button" data-cfm="-1" aria-label="Para">‹</button><span class="cf-cnt"><b class="cf-i">1</b> / <span class="cf-n"></span></span><button class="cf-btn" type="button" data-cfm="1" aria-label="Pas">›</button></div>`;
+const stage=m.querySelector('.cf-stage'), track=m.querySelector('.cf-track'), cnt=m.querySelector('.cf-i'), cntN=m.querySelector('.cf-n');
+let cards=[],N=0,cur=0,pos=0,timer=0,drag=null,moved=false,raf=0,cw=0,vis=true;
+const measure=()=>{ cw=(cards[0]&&cards[0].offsetWidth)||260; };
 const place=()=>{
   cards.forEach((c,i)=>{ let d=(((i-pos)%N)+N)%N; if(d>N/2) d-=N; const a=Math.abs(d);
     if(a>3.4){ c.style.visibility='hidden'; c.style.opacity=0; c.classList.remove('on'); return; }
@@ -77,9 +94,19 @@ const place=()=>{
     c.querySelectorAll('button,a').forEach(x=>x.tabIndex=on?0:-1); });
   cnt.textContent=((Math.round(pos)%N)+N)%N+1;
 };
+const build=()=>{
+  const f=FL.find(x=>x[0]===flt)[2], list=B.filter(f);
+  const html=list.map(card).concat(slot);
+  m.classList.remove('anim');
+  track.innerHTML=html.map((h,i)=>`<div class="cf" data-cf="${i}">${h}</div>`).join('');
+  cards=[...track.querySelectorAll('.cf')]; N=cards.length; cntN.textContent=N; cur=0; pos=0;
+  measure(); place();
+};
 const go=t=>{ cur=t; m.classList.add('anim'); pos=cur; place(); };
-const auto=()=>{ clearInterval(timer); timer=setInterval(()=>{ if(document.hidden||!vis||document.documentElement.classList.contains('rk-open')) return; go(cur+1); },2800); };
+const auto=()=>{ clearInterval(timer); if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  timer=setInterval(()=>{ if(document.hidden||!vis||document.documentElement.classList.contains('rk-open')||N<2) return; go(cur+1); },2800); };
 if(window.IntersectionObserver) new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(m);
+chips.addEventListener('click',e=>{ const c=e.target.closest('[data-f]'); if(!c||c.disabled||c.dataset.f===flt) return; flt=c.dataset.f; drawChips(); build(); auto(); });
 m.addEventListener('click',e=>{
   const b=e.target.closest('[data-cfm]'); if(b){ go(cur+ +b.dataset.cfm); auto(); return; }
   const c=e.target.closest('.cf'); if(!c) return;
@@ -92,26 +119,84 @@ addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x;
 const up=()=>{ if(!drag) return; drag=null; go(Math.round(pos)); auto(); setTimeout(()=>{moved=false},60); };
 addEventListener('pointerup',up); addEventListener('pointercancel',up);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){ stage.addEventListener('mouseenter',()=>clearInterval(timer)); stage.addEventListener('mouseleave',auto); }
+m.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){ go(cur-1); auto(); } else if(e.key==='ArrowRight'){ go(cur+1); auto(); } });
 let W=innerWidth; addEventListener('resize',()=>{ if(innerWidth===W) return; W=innerWidth; measure(); place(); });
-measure(); place(); auto();
+drawChips(); build(); auto();
+/* çdo minutë rifreskohet hapur/mbyllur */
+setInterval(()=>{ document.querySelectorAll('[data-st]').forEach(el=>{ const b=B.find(x=>x.k===el.dataset.st); if(!b) return;
+  if(el.classList.contains('rk-st')){ el.classList.toggle('ok',isOpen(b)); el.textContent=isOpen(b)?'Hapur':'Mbyllur'; }
+  else { el.classList.toggle('ok',isOpen(b)); el.textContent=stTxt(b); } });
+  const n=chips.querySelector('[data-f="open"] span'); if(n) n.textContent=B.filter(isOpen).length; },60000);
 
 /* faqja e biznesit */
-const dlg = document.getElementById('rk-dlg');
-function open(k){
-  const b = B.find(x=>x.k===k); if(!b) return;
-  const items = b.p.map(([n,pr,img])=>`<li>${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="rk-pi" style="--g1:${b.g[0]};--g2:${b.g[1]}">${svg(b.ic)}</span>`}<span>${n}</span><b>${pr}</b></li>`).join('');
-  dlg.querySelector('.rk-in').innerHTML = `
-   <div class="rk-hd" ${head(b)}>${b.img?'':svg(b.ic,'rk-big')}<button class="rk-x" type="button" aria-label="Mbyll">×</button><i class="rk-ex">Shembull</i></div>
-   <div class="rk-id">${logo(b)}<div><small>${b.c} · Strugë</small><h3>${b.n}</h3><p>${b.t}</p>
-     <div class="rk-meta"><span>● Hapur sot ${b.h}</span><span>Strugë</span></div></div></div>
-   <h4>Produktet dhe çmimet</h4><ul class="rk-pl">${items}</ul>
-   <div class="rk-note"><b>Kjo është faqe shembull.</b> Kështu mund të duket edhe biznesi juaj: me produktet, çmimet dhe butonin e WhatsApp-it.
-     <a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Përshëndetje Brixsite! Dua një faqe si kjo për biznesin tim ("+b.c.toLowerCase()+").")}" target="_blank" rel="noopener">Dua një faqe si kjo</a></div>`;
-  dlg.hidden = false; document.documentElement.classList.add('rk-open');
-  requestAnimationFrame(()=>dlg.classList.add('on'));
-  dlg.querySelector('.rk-in').scrollTop = 0;
+const dlg = document.getElementById('rk-dlg'), inn = dlg.querySelector('.rk-in');
+const price = s => /^\d[\d.]* den$/.test(s) ? +s.replace(/\D/g,'') : 0;
+const fmt = n => n.toLocaleString('de-DE')+' den';
+let shown=null, pushed=false, cart={};
+const toast = t => { let el=document.querySelector('.rk-toast'); if(!el){ el=document.createElement('div'); el.className='rk-toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
+  el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2200); };
+function drawCart(){
+  const b=shown; if(!b) return; const bar=inn.querySelector('.rk-cart'); let q=0,sum=0;
+  b.p.forEach(([n,pr],i)=>{ const c=cart[i]||0; q+=c; sum+=c*price(pr); const el=inn.querySelector(`[data-pi="${i}"] .rk-q`); if(el){ el.textContent=c; el.parentNode.classList.toggle('has',c>0); } });
+  bar.classList.toggle('on',q>0); bar.querySelector('.rk-ct').textContent=`${q} ${q===1?'artikull':'artikuj'} · ${fmt(sum)}`;
 }
-function close(){ dlg.classList.remove('on'); document.documentElement.classList.remove('rk-open'); setTimeout(()=>{dlg.hidden=true},250); }
-dlg.addEventListener('click', e=>{ if(e.target===dlg || e.target.closest('.rk-x')) close(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !dlg.hidden) close(); });
+function open(k,fromNav){
+  const b = B.find(x=>x.k===k); if(!b) return;
+  shown=b; cart={};
+  const items = b.p.map(([n,pr,img],i)=>`<li data-pi="${i}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="rk-pi" style="--g1:${b.g[0]};--g2:${b.g[1]}">${svg(b.ic)}</span>`}<span>${n}</span><b>${pr}</b>${price(pr)?`<span class="rk-add"><button type="button" data-q="-1" aria-label="Hiq një ${n}">−</button><i class="rk-q">0</i><button type="button" data-q="1" aria-label="Shto ${n}">+</button></span>`:''}</li>`).join('');
+  inn.innerHTML = `
+   <div class="rk-hd" ${head(b)}><span class="rk-grab" aria-hidden="true"></span>${b.img?'':svg(b.ic,'rk-big')}<button class="rk-x" type="button" aria-label="Mbyll">×</button><i class="rk-ex">Shembull</i></div>
+   <div class="rk-id">${logo(b)}<div><small>${b.c} · Strugë</small><h3>${b.n}</h3><p>${b.t}</p>
+     <div class="rk-meta"><span class="rk-now${isOpen(b)?' ok':''}" data-st="${b.k}">${stTxt(b)}</span><span>Orari ${b.h}</span></div></div></div>
+   <div class="rk-acts">
+     <a href="#rk-pl" data-go="pl"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>Porosit</a>
+     <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Strugë, Maqedoni')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Harta</a>
+     <button type="button" data-share="${b.k}"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Ndaj</button>
+   </div>
+   <h4 id="rk-pl">Produktet dhe çmimet</h4><ul class="rk-pl">${items}</ul>
+   <div class="rk-note"><b>Kjo është faqe shembull.</b> Kështu mund të duket edhe biznesi juaj: me produktet, çmimet, porosinë dhe butonin e WhatsApp-it.
+     <a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Përshëndetje Brixsite! Dua një faqe si kjo për biznesin tim ("+b.c.toLowerCase()+").")}" target="_blank" rel="noopener">Dua një faqe si kjo</a></div>
+   <div class="rk-cart"><span class="rk-ct"></span><button type="button" class="rk-send">Dërgo porosinë</button></div>`;
+  drawCart();
+  if(!fromNav){ history.pushState({rk:k},'','#biznes-'+k); pushed=true; }
+  dlg.hidden = false; document.documentElement.classList.add('rk-open');
+  inn.style.transform=''; inn.scrollTop = 0;
+  requestAnimationFrame(()=>dlg.classList.add('on'));
+  setTimeout(()=>{ const x=inn.querySelector('.rk-x'); if(x) x.focus({preventScroll:true}); },60);
+}
+function close(fromNav){
+  if(!shown) return; shown=null;
+  dlg.classList.remove('on'); document.documentElement.classList.remove('rk-open');
+  setTimeout(()=>{ if(!shown){ dlg.hidden=true; inn.style.transform=''; } },250);
+  if(!fromNav){ if(pushed){ pushed=false; history.back(); } else history.replaceState(null,'',location.pathname+location.search+'#reklama'); }
+}
+dlg.addEventListener('click', e=>{
+  if(e.target===dlg || e.target.closest('.rk-x')) return close();
+  const q=e.target.closest('[data-q]');
+  if(q){ const i=+q.closest('[data-pi]').dataset.pi; cart[i]=Math.max(0,(cart[i]||0)+ +q.dataset.q); drawCart(); if(navigator.vibrate) navigator.vibrate(8); return; }
+  if(e.target.closest('[data-go]')){ e.preventDefault(); inn.querySelector('#rk-pl').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const s=e.target.closest('[data-share]');
+  if(s){ const b=B.find(x=>x.k===s.dataset.share), url=location.origin+location.pathname+'#biznes-'+b.k;
+    if(navigator.share) navigator.share({title:b.n+' · Brixsite',text:b.n+' – '+b.t,url}).catch(()=>{});
+    else if(navigator.clipboard) navigator.clipboard.writeText(url).then(()=>toast('Lidhja u kopjua ✓'),()=>toast(url));
+    else toast(url);
+    return; }
+  if(e.target.closest('.rk-send')){
+    const b=shown, lines=b.p.map(([n,pr],i)=>cart[i]?`• ${cart[i]} × ${n}`:'').filter(Boolean).join('\n');
+    const msg=`Përshëndetje Brixsite! Provova porosinë te shembulli "${b.n}":\n${lines}\nDua një faqe me porosi në WhatsApp për biznesin tim.`;
+    toast('Shembull: te biznesi juaj porosia shkon direkt në WhatsApp-in tuaj');
+    setTimeout(()=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank','noopener'),900);
+  }
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && shown) close(); });
+/* mbyll me gisht poshtë (telefon): tërhiq kokën e faqes */
+let sw=null;
+inn.addEventListener('pointerdown',e=>{ if(!e.target.closest('.rk-hd')||e.target.closest('button')||inn.scrollTop>0||innerWidth>560) return; sw={y:e.clientY,dy:0,id:e.pointerId}; inn.style.transition='none'; });
+inn.addEventListener('pointermove',e=>{ if(!sw||e.pointerId!==sw.id) return; sw.dy=Math.max(0,e.clientY-sw.y); inn.style.transform=`translateY(${sw.dy}px)`; });
+const swEnd=()=>{ if(!sw) return; const d=sw.dy; sw=null; inn.style.transition=''; if(d>90) close(); else inn.style.transform=''; };
+inn.addEventListener('pointerup',swEnd); inn.addEventListener('pointercancel',swEnd);
+/* lidhje direkte: brixsite.github.io/#biznes-pica ; butoni "mbrapa" i telefonit mbyll faqen */
+const hashK = () => { const h=location.hash.match(/^#biznes-([a-z]+)$/); return h&&B.some(x=>x.k===h[1]) ? h[1] : null; };
+addEventListener('popstate',()=>{ pushed=false; const k=hashK(); if(k) open(k,true); else close(true); });
+const k0=hashK(); if(k0){ document.getElementById('reklama').scrollIntoView(); open(k0,true); }
 })();
