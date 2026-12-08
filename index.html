@@ -159,13 +159,25 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
 .reveal.in{opacity:1;transform:none}
 .ads{padding:84px 0 70px;overflow:hidden;background:linear-gradient(180deg,#fff 0,var(--bg) 100%)}
 .ads .st{margin-bottom:30px}.ads .kick{color:var(--br)}
-.rk-marq{display:grid;gap:20px;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.rk-row{overflow:hidden;padding:4px 0 16px}
-.rk-trk{display:flex;gap:18px;width:max-content;animation:mq 70s linear infinite;will-change:transform;backface-visibility:hidden}
-.rk-row.rev .rk-trk{animation-direction:reverse;animation-duration:80s}
-@media (hover:hover) and (pointer:fine){.rk-marq:hover .rk-trk{animation-play-state:paused}}
-html.rk-open .rk-trk{animation-play-state:paused}
-@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+.rk-marq{position:relative;overflow:hidden;margin:0 auto;max-width:1240px;border-radius:30px;padding:64px 0 24px;background:radial-gradient(80% 60% at 50% 0%,#3d2611,#130b05 72%);isolation:isolate}
+.cf-echo{position:absolute;left:50%;transform:translateX(-50%);font-weight:900;font-size:clamp(52px,12vw,150px);line-height:.85;letter-spacing:-.04em;color:rgba(255,220,180,.06);white-space:nowrap;pointer-events:none;z-index:-1}
+.cf-echo.t{top:10px}.cf-echo.b{bottom:66px}
+.cf-stage{position:relative;height:350px;perspective:1200px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.cf-track{position:absolute;inset:0}
+.cf{position:absolute;left:50%;top:26px;width:min(290px,66vw);margin-left:calc(min(290px,66vw) / -2);transform-origin:50% 60%;will-change:transform;border-radius:26px;padding:5px;background:linear-gradient(160deg,#6b4220,#2a170a);box-shadow:0 20px 40px -18px rgba(0,0,0,.85);transition:background .4s,box-shadow .4s}
+.rk-marq.anim .cf{transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s,background .4s,box-shadow .4s}
+.cf.on{background:linear-gradient(160deg,#ffe0b0,#d39240 42%,#7a4a1a);box-shadow:0 0 0 1px rgba(255,214,160,.7),0 0 26px 4px rgba(255,170,80,.55),0 0 80px 12px rgba(255,140,40,.25),0 30px 50px -20px rgba(0,0,0,.9)}
+.cf .rk{width:100%;height:292px;border:0;box-shadow:none;border-radius:21px}
+.cf .rk-you{height:292px}
+.cf img,.cf .rk{-webkit-user-drag:none}
+.cf-beam{position:absolute;left:50%;top:-66px;width:4px;height:90px;transform:translateX(-50%);z-index:200;pointer-events:none;border-radius:4px;background:linear-gradient(180deg,rgba(255,230,190,0),#ffe2b0 65%,#fff);filter:blur(1px);box-shadow:0 0 18px 6px rgba(255,180,90,.5);animation:cfbeam 2.8s ease-in-out infinite}
+.cf-beam::after{content:"";position:absolute;left:50%;bottom:-16px;width:150px;height:34px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,244,220,.95),rgba(255,180,90,.45) 45%,transparent);filter:blur(2px)}
+@keyframes cfbeam{50%{opacity:.75}}
+.cf-nav{position:relative;display:flex;justify-content:center;align-items:center;gap:16px;margin-top:4px}
+.cf-btn{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,214,160,.28);color:#ffd9a0;font-size:26px;line-height:1}
+.cf-cnt{color:#d8b48a;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.rk-marq{border-radius:0;padding-top:58px}.cf-stage{height:345px}}
+@media (prefers-reduced-motion:reduce){.cf-beam{animation:none}}
 .rk{position:relative;flex:none;width:260px;display:block;padding:0;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 30px rgba(60,40,20,.09);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .rk-ph{display:grid;place-items:center;height:122px;background-size:cover;background-position:center;position:relative}
 .rk-ph[data-art],.rk-hd[data-art]{background:radial-gradient(140px 90px at 80% 10%,rgba(255,255,255,.3),transparent 70%),linear-gradient(150deg,var(--g1),var(--g2))}
@@ -209,9 +221,9 @@ html.rk-open,html.rk-open body{overflow:hidden}
 .rk-pl li>b{padding:3px 12px 11px;color:var(--br);font-weight:900;font-size:15px;margin-top:auto}
 .rk-note{margin:20px 22px 24px;padding:16px;border-radius:18px;background:#fff;border:1px dashed var(--br2);font-size:13.5px;color:var(--mut)}
 .rk-note b{color:var(--ink)}.rk-note .btn{margin-top:12px;width:100%;justify-content:center}
-@media(max-width:560px){.rk{width:236px}.rk-trk{animation-duration:55s}.rk-row.rev .rk-trk{animation-duration:62s}
+@media(max-width:560px){
  .rk-dlg{padding:0;align-items:flex-end}.rk-in{max-height:92vh;border-radius:24px 24px 0 0}.rk-hd{height:160px}.rk-id{padding:0 16px}.rk-pl{padding:0 16px}.rk-in h4{margin:22px 16px 10px}.rk-note{margin:18px 16px 22px}}
-@media (prefers-reduced-motion:reduce){.rk-trk{animation:none}.rk-row{overflow-x:auto}}
+
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 @media(max-width:960px){
   .hero .w,.work,.tvwrap,.dia{grid-template-columns:1fr}
@@ -371,5 +383,5 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-<script src="reklama.js?v=3"></script>
+<script src="reklama.js?v=4"></script>
 </body></html>

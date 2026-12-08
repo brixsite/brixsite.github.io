@@ -57,9 +57,43 @@ const card = b => `<button class="rk" type="button" data-k="${b.k}" aria-label="
   <span class="rk-tx"><small>${b.c} · Strugë</small><b>${b.n}</b><em>${b.t}</em><u>Shiko produktet →</u></span></button>`;
 const slot = `<a class="rk rk-you" href="https://wa.me/${WA}?text=${encodeURIComponent("Përshëndetje Brixsite! Dua ta reklamoj biznesin tim te faqja juaj.")}" target="_blank" rel="noopener">
   <span class="rk-tx"><small>Hapësirë e lirë</small><b>Biznesi juaj këtu</b><em>Na shkruani në WhatsApp ↗</em></span></a>`;
-const r1 = B.slice(0,5).map(card).join('') + slot, r2 = B.slice(5).map(card).join('') + slot;
 const m = document.getElementById('rk-marq'); if(!m) return;
-m.innerHTML = `<div class="rk-row"><div class="rk-trk">${r1}${r1}</div></div><div class="rk-row rev"><div class="rk-trk">${r2}${r2}</div></div>`;
+/* karusel 3D (si te Hoxhallarët Tanë): rrotullohet vetë, karta në mes ndriçon; me gisht shtyhet majtas/djathtas */
+const all = B.map(card).concat(slot);
+m.innerHTML = `<span class="cf-echo t" aria-hidden="true">BIZNESET</span><span class="cf-echo b" aria-hidden="true">E STRUGËS</span>
+ <div class="cf-stage"><i class="cf-beam" aria-hidden="true"></i><div class="cf-track">${all.map((h,i)=>`<div class="cf" data-cf="${i}">${h}</div>`).join('')}</div></div>
+ <div class="cf-nav"><button class="cf-btn" type="button" data-cfm="-1" aria-label="Para">‹</button><span class="cf-cnt"><b class="cf-i">1</b> / ${all.length}</span><button class="cf-btn" type="button" data-cfm="1" aria-label="Pas">›</button></div>`;
+const cards=[...m.querySelectorAll('.cf')], N=cards.length, stage=m.querySelector('.cf-stage'), cnt=m.querySelector('.cf-i');
+let cur=0,pos=0,timer=0,drag=null,moved=false,raf=0,cw=0,vis=true;
+const measure=()=>{ cw=cards[0].offsetWidth||260; };
+const place=()=>{
+  cards.forEach((c,i)=>{ let d=(((i-pos)%N)+N)%N; if(d>N/2) d-=N; const a=Math.abs(d);
+    if(a>3.4){ c.style.visibility='hidden'; c.style.opacity=0; c.classList.remove('on'); return; }
+    c.style.visibility='';
+    const sc=d===0?1:Math.max(.6,.84-(a-1)*.1);
+    c.style.transform=`translate3d(${(d*cw*.6+Math.sign(d)*Math.min(a,1)*cw*.12).toFixed(1)}px,0,0) scale(${sc.toFixed(3)}) rotateY(${(-Math.sign(d)*Math.min(a,3)*16).toFixed(1)}deg)`;
+    c.style.zIndex=100-Math.round(a*10); c.style.opacity=(1-a*.18).toFixed(2);
+    const on=Math.round(d)===0&&a<.5; c.classList.toggle('on',on);
+    c.querySelectorAll('button,a').forEach(x=>x.tabIndex=on?0:-1); });
+  cnt.textContent=((Math.round(pos)%N)+N)%N+1;
+};
+const go=t=>{ cur=t; m.classList.add('anim'); pos=cur; place(); };
+const auto=()=>{ clearInterval(timer); timer=setInterval(()=>{ if(document.hidden||!vis||document.documentElement.classList.contains('rk-open')) return; go(cur+1); },2800); };
+if(window.IntersectionObserver) new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(m);
+m.addEventListener('click',e=>{
+  const b=e.target.closest('[data-cfm]'); if(b){ go(cur+ +b.dataset.cfm); auto(); return; }
+  const c=e.target.closest('.cf'); if(!c) return;
+  if(moved){ e.preventDefault(); return; }
+  if(!c.classList.contains('on')){ e.preventDefault(); let d=+c.dataset.cf-(((cur%N)+N)%N); if(d>N/2) d-=N; if(d<-N/2) d+=N; go(cur+d); auto(); return; }
+  const r=e.target.closest('button.rk'); if(r) open(r.dataset.k);
+});
+stage.addEventListener('pointerdown',e=>{ drag={x:e.clientX,p:pos}; moved=false; m.classList.remove('anim'); clearInterval(timer); });
+addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x; if(Math.abs(dx)>6) moved=true; pos=drag.p-dx/(cw*.6); if(!raf) raf=requestAnimationFrame(()=>{raf=0;place();}); },{passive:true});
+const up=()=>{ if(!drag) return; drag=null; go(Math.round(pos)); auto(); setTimeout(()=>{moved=false},60); };
+addEventListener('pointerup',up); addEventListener('pointercancel',up);
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){ stage.addEventListener('mouseenter',()=>clearInterval(timer)); stage.addEventListener('mouseleave',auto); }
+let W=innerWidth; addEventListener('resize',()=>{ if(innerWidth===W) return; W=innerWidth; measure(); place(); });
+measure(); place(); auto();
 
 /* faqja e biznesit */
 const dlg = document.getElementById('rk-dlg');
@@ -78,7 +112,6 @@ function open(k){
   dlg.querySelector('.rk-in').scrollTop = 0;
 }
 function close(){ dlg.classList.remove('on'); document.documentElement.classList.remove('rk-open'); setTimeout(()=>{dlg.hidden=true},250); }
-m.addEventListener('click', e=>{ const c = e.target.closest('button.rk'); if(c) open(c.dataset.k); });
 dlg.addEventListener('click', e=>{ if(e.target===dlg || e.target.closest('.rk-x')) close(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !dlg.hidden) close(); });
 })();
